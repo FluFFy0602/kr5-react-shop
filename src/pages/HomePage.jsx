@@ -6,7 +6,11 @@ import Reveal from '../components/Reveal.jsx';
 import { useProducts } from '../hooks/useProducts.js';
 import { useInView } from '../hooks/useInView.js';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
+import Deal from '../components/Deal.jsx';
 import { FAQ_GROUPS, REVIEWS, ADVANTAGES } from './homeContent.jsx';
+
+// "Product of the week" — the practice 15 product object
+const DEAL_ID = 'pulse-2';
 
 // Number "runs up" from 0 when the block scrolls into view
 function CountUp({ value, decimals = 0, suffix = '' }) {
@@ -58,6 +62,7 @@ export default function HomePage() {
   const available = products.filter((item) => item.isAvailable).length;
   const avgRating = products.length ? products.reduce((sum, item) => sum + item.rating, 0) / products.length : 0;
   const categories = new Set(products.map((item) => item.category)).size;
+  const dealItem = products.find((item) => item.id === DEAL_ID);
 
   return (
     <>
@@ -128,6 +133,8 @@ export default function HomePage() {
         <LoadState loading={loading} error={error} onRetry={reload} />
         {!loading && !error && <ProductGrid items={popular} label="Популярные товары" />}
       </section>
+
+      {dealItem && <Deal item={dealItem} />}
 
       <section className="section faq" id="faq" aria-labelledby="faq-title">
         <div className="section__head">

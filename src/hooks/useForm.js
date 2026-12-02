@@ -52,7 +52,12 @@ export function useForm(initialValues, rules) {
     const found = validate(values, rules);
     setErrors(found);
     const firstInvalid = Object.keys(rules).find((name) => found[name]);
-    if (firstInvalid) formRef.current?.elements.namedItem(firstInvalid)?.focus();
+    // Custom dropdowns are not form elements: they carry data-name instead of name
+    if (firstInvalid) {
+      formRef.current
+        ?.querySelector(`[name="${firstInvalid}"], [data-name="${firstInvalid}"]`)
+        ?.focus();
+    }
     return !firstInvalid;
   }, [values, rules]);
 

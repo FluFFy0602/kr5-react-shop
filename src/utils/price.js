@@ -18,7 +18,12 @@ export function getProductStatus(item) {
 
 export function createProductSummary(item) {
   const finalPrice = calculateFinalPrice(item.price, item.discountPercent);
-  return `${item.title}: ${formatPrice(finalPrice)}. Статус: ${getProductStatus(item)}.`;
+  return `${item.title} — ${formatPrice(finalPrice)}, ${getProductStatus(item).toLowerCase()}.`;
+}
+
+// A "good deal": in stock with a discount of at least 10 % or a rating above 4.7
+export function isGoodDeal(item) {
+  return item.isAvailable && (item.discountPercent >= 10 || item.rating > 4.7);
 }
 
 export function finalPriceOf(item) {

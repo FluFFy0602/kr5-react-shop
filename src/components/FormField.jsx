@@ -13,7 +13,7 @@ export default function FormField({ id, label, required = false, hint, error, ch
         </label>
       ) : (
         <>
-          <label className="order-form__label" htmlFor={id}>
+          <label className="order-form__label" htmlFor={id} id={`${id}-label`}>
             {label}
             {required && <span className="order-form__required" aria-hidden="true"> *</span>}
           </label>
