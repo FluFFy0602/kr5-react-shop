@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import ProductPicture from '../components/ProductPicture.jsx';
 import FavoriteButton from '../components/FavoriteButton.jsx';
+import CartButton from '../components/CartButton.jsx';
 import Rating from '../components/Rating.jsx';
 import LoadState from '../components/LoadState.jsx';
 import { useOrderDialog } from '../components/OrderDialog.jsx';
@@ -68,19 +69,18 @@ export default function ProductPage() {
 
           <div className="product-page__actions">
             {item.isAvailable ? (
-              <button className="button button--primary button--lg" type="button" onClick={() => openOrder(item)}>
-                Заказать
-              </button>
+              <>
+                <CartButton item={item} large />
+                <button className="button button--secondary button--lg" type="button" onClick={() => openOrder(item)}>
+                  Купить в 1 клик
+                </button>
+              </>
             ) : (
               <button className="button button--lg" type="button" disabled>Нет в наличии</button>
             )}
             <FavoriteButton item={item} withText />
-            {item.isAvailable && (
-              <Link className="button button--secondary button--lg" to={`/order?product=${encodeURIComponent(item.id)}`}>
-                Форма заявки
-              </Link>
-            )}
           </div>
+          <p><Link to="/catalog">← Назад в каталог</Link></p>
         </div>
 
         <section className="product-page__specs" aria-labelledby="specs-title">

@@ -16,6 +16,7 @@ export default function Footer({ openHelp }) {
           <ul className="site-footer__list">
             <li><Link to="/catalog">Каталог</Link></li>
             <li><Link to="/favorites">Избранное</Link></li>
+            <li><Link to="/cart">Корзина</Link></li>
             <li><Link to="/order">Оформить заявку</Link></li>
           </ul>
         </nav>

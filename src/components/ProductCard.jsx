@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import ProductPicture from './ProductPicture.jsx';
 import FavoriteButton from './FavoriteButton.jsx';
+import CartButton from './CartButton.jsx';
 import Rating from './Rating.jsx';
 import { useOrderDialog } from './OrderDialog.jsx';
 import { finalPriceOf, formatPrice } from '../utils/price.js';
@@ -50,20 +51,25 @@ export default function ProductCard({ item, eager = false }) {
               </s>
             )}
           </p>
-          {item.isAvailable ? (
-            <button
-              className="button button--primary product-card__button"
-              type="button"
-              aria-label={`Заказать: ${item.title}`}
-              onClick={() => openOrder(item)}
-            >
-              Заказать
-            </button>
-          ) : (
-            <button className="button product-card__button" type="button" disabled>
-              Нет в наличии
-            </button>
-          )}
+          <div className="product-card__actions">
+            {item.isAvailable ? (
+              <>
+                <CartButton item={item} />
+                <button
+                  className="button button--secondary product-card__button"
+                  type="button"
+                  aria-label={`Купить в 1 клик: ${item.title}`}
+                  onClick={() => openOrder(item)}
+                >
+                  Купить в 1 клик
+                </button>
+              </>
+            ) : (
+              <button className="button product-card__button" type="button" disabled>
+                Нет в наличии
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </article>

@@ -8,6 +8,7 @@ export const PAGES = [
   { to: '/', title: 'Главная', sub: 'Преимущества, популярные товары, вопросы', icon: 'home' },
   { to: '/catalog', title: 'Каталог', sub: 'Все товары с фильтрами и сортировкой', icon: 'grid' },
   { to: '/favorites', title: 'Избранное', sub: 'Отложенные товары', icon: 'heart' },
+  { to: '/cart', title: 'Корзина', sub: 'Выбранные товары, сумма и оформление заказа', icon: 'cart', keys: 'покупки заказ cart basket' },
   { to: '/order', title: 'Оформить заявку', sub: 'Форма заказа товара', icon: 'clipboard' },
   { to: '/contacts', title: 'Контакты', sub: 'Телефон, почта, адрес, обратная связь', icon: 'phone' },
 ];
@@ -49,7 +50,7 @@ export default function QuickSearch({ open, onClose }) {
   const groups = useMemo(() => {
     const q = normalize(query.trim());
     const match = (...fields) => !q || fields.some((field) => normalize(field).includes(q));
-    const pages = PAGES.filter((page) => match(page.title, page.sub)).map((page) => ({ ...page, key: `page-${page.to}` }));
+    const pages = PAGES.filter((page) => match(page.title, page.sub, page.keys || '')).map((page) => ({ ...page, key: `page-${page.to}` }));
     const items = products
       .filter((item) => match(item.title, item.category, item.short))
       .slice(0, q ? 20 : 6)

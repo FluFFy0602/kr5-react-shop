@@ -3,11 +3,13 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle.jsx';
 import { MOD_KEY } from './HotkeysHelp.jsx';
 import { useFavorites } from '../hooks/useFavorites.jsx';
+import { useCart } from '../hooks/useCart.jsx';
 
 const MAIN_LINKS = [
   { to: '/', label: 'Главная', icon: 'home', end: true },
   { to: '/catalog', label: 'Каталог', icon: 'grid' },
-  { to: '/favorites', label: 'Избранное', icon: 'heart', counter: true },
+  { to: '/favorites', label: 'Избранное', icon: 'heart', counter: 'fav' },
+  { to: '/cart', label: 'Корзина', icon: 'cart', counter: 'cart' },
 ];
 
 const BUYER_LINKS = [
@@ -28,8 +30,10 @@ function Logo(props) {
 
 // Navy sidebar on ≥1024px; on phones — sticky top bar and a slide-in drawer.
 export default function Sidebar({ navOpen, setNavOpen, openSearch, openHelp }) {
-  const { count } = useFavorites();
+  const { count: favCount } = useFavorites();
+  const { count: cartCount } = useCart();
   const location = useLocation();
+  const onCart = location.pathname === '/cart';
   const toggleRef = useRef(null);
   const closeRef = useRef(null);
 
@@ -54,20 +58,23 @@ export default function Sidebar({ navOpen, setNavOpen, openSearch, openHelp }) {
     return undefined;
   }, [navOpen, setNavOpen]);
 
-  const renderLink = (link) => (
-    <li className="site-nav__item" key={link.to}>
-      <NavLink className={linkClass} to={link.to} end={link.end}>
-        <span className={`ico ico-${link.icon}`} aria-hidden="true" />
-        {link.label}
-        {link.counter && count > 0 && (
-          <span className="fav-count">
-            <span className="visually-hidden">, товаров: </span>
-            {count}
-          </span>
-        )}
-      </NavLink>
-    </li>
-  );
+  const renderLink = (link) => {
+    const count = { fav: favCount, cart: cartCount }[link.counter] || 0;
+    return (
+      <li className="site-nav__item" key={link.to}>
+        <NavLink className={linkClass} to={link.to} end={link.end}>
+          <span className={`ico ico-${link.icon}`} aria-hidden="true" />
+          {link.label}
+          {count > 0 && (
+            <span className={`${link.counter}-count`}>
+              <span className="visually-hidden">, товаров: </span>
+              {count}
+            </span>
+          )}
+        </NavLink>
+      </li>
+    );
+  };
 
   return (
     <header className="site-header">
@@ -87,6 +94,15 @@ export default function Sidebar({ navOpen, setNavOpen, openSearch, openHelp }) {
         <button className="site-header__icon" type="button" aria-label="Быстрый поиск" onClick={openSearch}>
           <span className="ico ico-search" aria-hidden="true" />
         </button>
+        <Link
+          className="site-header__icon site-header__cart"
+          to="/cart"
+          aria-current={onCart ? 'page' : undefined}
+        >
+          <span className="ico ico-cart" aria-hidden="true" />
+          <span className="visually-hidden">Корзина{cartCount > 0 ? `, товаров: ${cartCount}` : ''}</span>
+          {cartCount > 0 && <span className="cart-count" aria-hidden="true">{cartCount}</span>}
+        </Link>
       </div>
 
       <nav className="site-nav" id="site-nav" aria-label="Основная навигация">

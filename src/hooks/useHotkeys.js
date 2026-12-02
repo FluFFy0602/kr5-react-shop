@@ -8,6 +8,7 @@ const GO_TO = {
   KeyH: '/',
   KeyC: '/catalog',
   KeyF: '/favorites',
+  KeyB: '/cart',
   KeyO: '/order',
   KeyK: '/contacts',
 };

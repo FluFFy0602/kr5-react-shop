@@ -38,6 +38,8 @@ export default function HotkeysHelp({ open, onClose }) {
         <dd>Каталог</dd>
         <dt><kbd>G</kbd><kbd>F</kbd></dt>
         <dd>Избранное</dd>
+        <dt><kbd>G</kbd><kbd>B</kbd></dt>
+        <dd>Корзина</dd>
         <dt><kbd>G</kbd><kbd>O</kbd></dt>
         <dd>Оформить заявку</dd>
         <dt><kbd>G</kbd><kbd>K</kbd></dt>
