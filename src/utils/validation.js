@@ -1,6 +1,7 @@
 // Form validation: plain functions over a values object, so the rules are
 // testable and the components only render the resulting error messages.
 import { PHONE_PATTERN } from './phone.js';
+import { ISO_PATTERN } from './date.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -10,6 +11,7 @@ export const MESSAGES = {
   phone: 'Введите телефон в формате +7 (900) 000-00-00.',
   tooShort: 'Слишком коротко: нужно хотя бы 2 символа.',
   date: 'Выберите дату не раньше сегодняшней.',
+  dateFormat: 'Введите дату в формате дд.мм.гггг, например 15.12.2026.',
   agreement: 'Нужно согласие на обработку данных.',
 };
 
@@ -32,7 +34,11 @@ export function validate(values, rules) {
       if (text && rule === 'email' && !EMAIL_PATTERN.test(text)) message = MESSAGES.email;
       if (text && rule === 'phone' && !PHONE_PATTERN.test(text)) message = MESSAGES.phone;
       if (text && rule === 'min2' && text.length < 2) message = MESSAGES.tooShort;
-      if (text && rule === 'futureDate' && text < today()) message = MESSAGES.date;
+      // The date picker stores ISO for a real date and the raw text for anything else
+      if (text && rule === 'futureDate') {
+        if (!ISO_PATTERN.test(text)) message = MESSAGES.dateFormat;
+        else if (text < today()) message = MESSAGES.date;
+      }
       if (message) {
         errors[name] = message;
         break;

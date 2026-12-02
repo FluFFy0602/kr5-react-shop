@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import FormField from './FormField.jsx';
+import Select from './Select.jsx';
+import DatePicker from './DatePicker.jsx';
+import { CATEGORIES } from '../hooks/useProducts.js';
 import { useForm } from '../hooks/useForm.js';
 import { useToast } from './Toast.jsx';
 import { sendForm, today } from '../utils/validation.js';
@@ -14,6 +17,13 @@ const RULES = {
   topic: ['required'],
   agreement: ['checked'],
 };
+
+const TOPICS = [
+  { value: '', label: 'Выберите тему' },
+  { value: 'product', label: 'Заказ товара' },
+  { value: 'consultation', label: 'Консультация' },
+  { value: 'delivery', label: 'Доставка' },
+];
 
 const EMPTY = { product: '', name: '', email: '', phone: '', date: '', topic: 'product', comment: '', agreement: false };
 
@@ -34,7 +44,20 @@ export default function OrderForm({ products = [], productId = '', idPrefix = 'o
     onProductChange?.(values.product);
   }, [values.product, onProductChange]);
 
-  const available = products.filter((item) => item.isAvailable);
+  // Products grouped by category; unavailable ones stay visible but disabled
+  const productItems = useMemo(() => [
+    { value: '', label: 'Выберите товар' },
+    ...CATEGORIES.map((category) => ({
+      group: category,
+      options: products.filter((item) => item.category === category).map((item) => ({
+        value: item.id,
+        label: item.title,
+        meta: item.isAvailable ? formatPrice(finalPriceOf(item)) : 'нет в наличии',
+        image: `images/products/${item.id}-480.webp`,
+        disabled: !item.isAvailable,
+      })),
+    })).filter((group) => group.options.length),
+  ], [products]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -57,20 +80,13 @@ export default function OrderForm({ products = [], productId = '', idPrefix = 'o
       </p>
 
       <FormField id={`${idPrefix}-product`} label="Товар" required error={errors.product}>
-        <select
-          className="order-form__select"
+        <Select
           {...field('product', idPrefix)}
           value={values.product}
-          onChange={handleChange}
+          onChange={(next) => setValue('product', next)}
+          items={productItems}
           required
-        >
-          <option value="">Выберите товар</option>
-          {available.map((item) => (
-            <option key={item.id} value={item.id}>
-              {item.title} — {formatPrice(finalPriceOf(item))}
-            </option>
-          ))}
-        </select>
+        />
       </FormField>
 
       <FormField id={`${idPrefix}-name`} label="Имя" required error={errors.name}>
@@ -120,29 +136,22 @@ export default function OrderForm({ products = [], productId = '', idPrefix = 'o
 
       <div className="order-form__row">
         <FormField id={`${idPrefix}-date`} label="Дата связи" error={errors.date}>
-          <input
-            className="order-form__input"
+          <DatePicker
             {...field('date', idPrefix)}
-            type="date"
             min={today()}
             value={values.date}
-            onChange={handleChange}
+            onChange={(next) => setValue('date', next)}
           />
         </FormField>
 
         <FormField id={`${idPrefix}-topic`} label="Тема заявки" required error={errors.topic}>
-          <select
-            className="order-form__select"
+          <Select
             {...field('topic', idPrefix)}
             value={values.topic}
-            onChange={handleChange}
+            onChange={(next) => setValue('topic', next)}
+            items={TOPICS}
             required
-          >
-            <option value="">Выберите тему</option>
-            <option value="product">Заказ товара</option>
-            <option value="consultation">Консультация</option>
-            <option value="delivery">Доставка</option>
-          </select>
+          />
         </FormField>
       </div>
 
