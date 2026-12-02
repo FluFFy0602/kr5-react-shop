@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Small additions for the React version. Everything else is the unchanged
+   design system of the HTML version (style.css, responsive.css, features.css).
+   ========================================================================== */
+
+/* The drawer link list and the palette's nested group list */
+.site-nav__link .fav-count { margin-left: auto; }
+/* `.site-nav__search span` stretches the label; the icon is a span too and must not grow */
+.site-nav__search .ico { flex: none; }
+.rail-button kbd {
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--sider-text);
+}
+
+/* Fields side by side in .order-form__row: a hint under one of them must not stretch the other */
+.order-form__field { align-content: start; }
+
+@media (min-width: 1024px) {
+  .contact-card { flex-direction: column; }
+}
+
+/* Status of product availability on the product page */
+.product-page__status { margin: 0; }
+
+/* Loading / error placeholders */
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: var(--space-2xl) var(--space-md);
+  color: var(--text-2);
+}
+.loader::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-2);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+.error-state { border-color: var(--danger-border); background: var(--danger-bg); }
+.error-state h2 { margin-bottom: var(--space-sm); }
+
+/* 404 */
+.not-found { padding: var(--space-2xl) var(--space-md); text-align: center; }
+.not-found__code { margin: 0; color: var(--brand); font-size: 72px; font-weight: 600; line-height: 1; }
+.not-found h1 { margin: var(--space-sm) 0; }
+.not-found__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); margin-top: var(--space-lg); }
+
+/* Header of the favorites page */
+.favorites-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
