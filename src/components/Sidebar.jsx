@@ -1,0 +1,134 @@
+import { useEffect, useRef } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import ThemeToggle from './ThemeToggle.jsx';
+import { MOD_KEY } from './HotkeysHelp.jsx';
+import { useFavorites } from '../hooks/useFavorites.jsx';
+
+const MAIN_LINKS = [
+  { to: '/', label: 'Главная', icon: 'home', end: true },
+  { to: '/catalog', label: 'Каталог', icon: 'grid' },
+  { to: '/favorites', label: 'Избранное', icon: 'heart', counter: true },
+];
+
+const BUYER_LINKS = [
+  { to: '/order', label: 'Оформить заявку', icon: 'clipboard' },
+  { to: '/contacts', label: 'Контакты', icon: 'phone' },
+];
+
+const linkClass = ({ isActive }) => `site-nav__link${isActive ? ' site-nav__link--active' : ''}`;
+
+function Logo(props) {
+  return (
+    <Link className="logo" to="/" {...props}>
+      <img src="images/logo.svg" alt="" width="36" height="25" />
+      <span>Орбита <span className="logo__accent">Маркет</span></span>
+    </Link>
+  );
+}
+
+// Navy sidebar on ≥1024px; on phones — sticky top bar and a slide-in drawer.
+export default function Sidebar({ navOpen, setNavOpen, openSearch, openHelp }) {
+  const { count } = useFavorites();
+  const location = useLocation();
+  const toggleRef = useRef(null);
+  const closeRef = useRef(null);
+
+  // The drawer closes on navigation
+  useEffect(() => {
+    setNavOpen(false);
+  }, [location.pathname, setNavOpen]);
+
+  useEffect(() => {
+    document.body.classList.toggle('nav-open', navOpen);
+    if (navOpen) {
+      closeRef.current?.focus();
+      const onKey = (event) => {
+        if (event.key === 'Escape') {
+          setNavOpen(false);
+          toggleRef.current?.focus();
+        }
+      };
+      document.addEventListener('keydown', onKey);
+      return () => document.removeEventListener('keydown', onKey);
+    }
+    return undefined;
+  }, [navOpen, setNavOpen]);
+
+  const renderLink = (link) => (
+    <li className="site-nav__item" key={link.to}>
+      <NavLink className={linkClass} to={link.to} end={link.end}>
+        <span className={`ico ico-${link.icon}`} aria-hidden="true" />
+        {link.label}
+        {link.counter && count > 0 && (
+          <span className="fav-count">
+            <span className="visually-hidden">, товаров: </span>
+            {count}
+          </span>
+        )}
+      </NavLink>
+    </li>
+  );
+
+  return (
+    <header className="site-header">
+      <div className="site-header__bar">
+        <button
+          ref={toggleRef}
+          className="site-header__icon"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded={navOpen}
+          aria-controls="site-nav"
+          onClick={() => setNavOpen(true)}
+        >
+          <span className="ico ico-menu" aria-hidden="true" />
+        </button>
+        <Logo />
+        <button className="site-header__icon" type="button" aria-label="Быстрый поиск" onClick={openSearch}>
+          <span className="ico ico-search" aria-hidden="true" />
+        </button>
+      </div>
+
+      <nav className="site-nav" id="site-nav" aria-label="Основная навигация">
+        <div className="site-nav__head">
+          <Logo tabIndex={-1} aria-hidden="true" />
+          <button
+            ref={closeRef}
+            className="site-header__icon"
+            type="button"
+            aria-label="Закрыть меню"
+            onClick={() => setNavOpen(false)}
+          >
+            <span className="ico ico-close" aria-hidden="true" />
+          </button>
+        </div>
+
+        <button className="site-nav__search" type="button" onClick={openSearch}>
+          <span className="ico ico-search" aria-hidden="true" />
+          <span>Поиск</span>
+          <kbd aria-hidden="true">{MOD_KEY}</kbd>
+          <kbd aria-hidden="true">K</kbd>
+        </button>
+
+        <ul className="site-nav__list">{MAIN_LINKS.map(renderLink)}</ul>
+        <p className="site-nav__group" id="nav-group-buyers">Покупателям</p>
+        <ul className="site-nav__list site-nav__list--sub" aria-labelledby="nav-group-buyers">
+          {BUYER_LINKS.map(renderLink)}
+        </ul>
+
+        <div className="site-nav__rail">
+          <ThemeToggle />
+          <button className="rail-button" type="button" onClick={openHelp}>
+            <span className="ico ico-keyboard" aria-hidden="true" />
+            Горячие клавиши
+            <kbd aria-hidden="true">?</kbd>
+          </button>
+        </div>
+      </nav>
+
+      {/* Inside the header: the sticky header is a stacking context, so the overlay
+          must live in it to stay below the drawer (z-index 250 < 300) */}
+      <div className="nav-overlay" aria-hidden="true" onClick={() => setNavOpen(false)} />
+    </header>
+  );
+}
