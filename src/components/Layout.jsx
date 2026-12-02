@@ -55,7 +55,9 @@ export default function Layout() {
       <ReadProgress />
 
       <div className="page">
-        <main className="content" id="main" tabIndex={-1}>
+        {/* content--dynamic: everything is rendered by JS, so the footer is kept
+            below the fold until data arrives — no layout shift */}
+        <main className="content content--dynamic" id="main" tabIndex={-1}>
           <Outlet />
         </main>
         <Footer openHelp={openHelp} />

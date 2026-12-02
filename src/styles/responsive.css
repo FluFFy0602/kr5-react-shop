@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Адаптивные стили (Mobile First). Подключается после style.css:
-   базовые правила там написаны для телефона, а здесь через min-width
-   добавляются улучшения для больших экранов.
-   Контрольные точки: 480px — большой телефон, 600px — таблицы и формы,
-   768px — планшет, 1024px — ноутбук (меню становится сайдбаром), 1280px — монитор.
+   Responsive styles (mobile first). Loaded after style.css:
+   the base rules there target phones, and here min-width queries
+   add enhancements for larger screens.
+   Breakpoints: 480px — large phone, 600px — tables and forms,
+   768px — tablet, 1024px — laptop (menu becomes a sidebar), 1280px — desktop.
    ========================================================================== */
 
-/* ---------- 480px: большой телефон ---------- */
+/* ---------- 480px: large phone ---------- */
 @media (min-width: 480px) {
   .hero__actions { flex-direction: row; flex-wrap: wrap; }
   .order-form__actions { flex-direction: row; justify-content: flex-end; }
@@ -14,7 +14,7 @@
   .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* ---------- 600px: таблица характеристик снова становится таблицей ---------- */
+/* ---------- 600px: the specs table becomes a table again ---------- */
 @media (min-width: 600px) {
   .specs-table { display: table; }
   .specs-table tbody { display: table-row-group; }
@@ -28,7 +28,7 @@
   .order-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
 }
 
-/* ---------- 768px: планшет ---------- */
+/* ---------- 768px: tablet ---------- */
 @media (min-width: 768px) {
   :root { --gutter: 24px; }
 
@@ -56,7 +56,7 @@
   .success-message { bottom: var(--space-xl); }
 }
 
-/* ---------- 1024px: ноутбук — навигация превращается в сайдбар, как в портале ---------- */
+/* ---------- 1024px: laptop — navigation turns into a sidebar, as in the portal ---------- */
 @media (min-width: 1024px) {
   :root { --header-h: 0px; --gutter: 32px; }
 
@@ -102,20 +102,21 @@
   .contacts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .faq__groups { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
 
-  /* Каталог: фильтр слева и «прилипает» при прокрутке, справа сетка товаров */
+  /* Catalog: sticky filter on the left, product grid on the right */
   .catalog-layout { grid-template-columns: 260px minmax(0, 1fr); }
   .catalog-filters { position: sticky; top: var(--space-lg); }
   .js .catalog-filters__toggle { display: none; }
   .js .catalog-filters__title { display: block; }
   .js .catalog-filters__body { padding-top: var(--space-md); }
-  .catalog-filters__body[hidden] { display: block; }
+  .catalog-filters__body[hidden],
+  .js .catalog-filters__toggle[aria-expanded="false"] ~ .catalog-filters__body { display: block; }
   .catalog-products .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-products .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
   .product-page { grid-template-columns: 1.1fr 1fr; gap: var(--space-xl); }
 }
 
-/* ---------- 1280px: большой монитор ---------- */
+/* ---------- 1280px: large desktop ---------- */
 @media (min-width: 1280px) {
   .catalog-products .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero { grid-template-columns: 1fr 1fr; padding: 48px; }

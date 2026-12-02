@@ -3,10 +3,7 @@
    design system of the HTML version (style.css, responsive.css, features.css).
    ========================================================================== */
 
-/* The drawer link list and the palette's nested group list */
-.site-nav__link .fav-count { margin-left: auto; }
-/* `.site-nav__search span` stretches the label; the icon is a span too and must not grow */
-.site-nav__search .ico { flex: none; }
+/* Shortcut hints on the sidebar rail buttons */
 .rail-button kbd {
   margin-left: auto;
   background: rgba(255, 255, 255, 0.08);
@@ -14,8 +11,8 @@
   color: var(--sider-text);
 }
 
-/* Fields side by side in .order-form__row: a hint under one of them must not stretch the other */
-.order-form__field { align-content: start; }
+/* Product page: the cart button reuses the card button class; keep it in the flow */
+.product-page__actions .product-card__button { position: static; }
 
 @media (min-width: 1024px) {
   .contact-card { flex-direction: column; }
