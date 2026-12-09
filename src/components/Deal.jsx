@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import ProductPicture from './ProductPicture.jsx';
 import CartButton from './CartButton.jsx';
+import { productPath } from '../utils/productUtils.js';
 import {
   calculateDiscount,
   createProductSummary,
@@ -61,7 +62,7 @@ export default function Deal({ item }) {
           ) : (
             <button className="button button--lg" type="button" disabled>Нет в наличии</button>
           )}
-          <Link className="button button--secondary button--lg" to={`/product/${encodeURIComponent(item.id)}`}>
+          <Link className="button button--secondary button--lg" to={productPath(item.id)}>
             Подробнее
           </Link>
         </div>

@@ -1,51 +1,44 @@
 import { useCallback, useEffect, useState } from 'react';
+import { getProductById, getProducts } from '../api/productsApi.js';
 
-// Products are loaded from public/products.json. The request is shared:
-// every component that calls useProducts() reuses one promise, so the
-// sidebar search, catalog and product page do not fetch the file again.
-let cache = null;
-
-function loadProducts() {
-  if (!cache) {
-    cache = fetch(`${import.meta.env.BASE_URL}products.json`)
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json();
-      })
-      .then((data) => {
-        if (!Array.isArray(data)) throw new Error('Некорректный формат данных');
-        return data;
-      })
-      .catch((error) => {
-        cache = null; // allow a retry
-        throw error;
-      });
-  }
-  return cache;
-}
-
-export function useProducts() {
-  const [state, setState] = useState({ products: [], loading: true, error: null });
+// Runs an API call in useEffect and keeps loading / error state.
+// reload() repeats the request (the "Повторить" button in LoadState).
+function useApiRequest(request, emptyValue, deps) {
+  const [state, setState] = useState({ data: emptyValue, loading: true, error: null });
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
     setState((prev) => ({ ...prev, loading: true, error: null }));
-    loadProducts()
-      .then((products) => {
-        if (!cancelled) setState({ products, loading: false, error: null });
+    request()
+      .then((data) => {
+        if (!cancelled) setState({ data, loading: false, error: null });
       })
       .catch((error) => {
-        if (!cancelled) setState({ products: [], loading: false, error });
+        if (!cancelled) setState({ data: emptyValue, loading: false, error });
       });
     return () => {
       cancelled = true;
     };
-  }, [attempt]);
+  }, [...deps, attempt]);
 
   const reload = useCallback(() => setAttempt((n) => n + 1), []);
 
   return { ...state, reload };
+}
+
+const NO_PRODUCTS = [];
+
+// All products: { products, loading, error, reload }.
+export function useProducts() {
+  const { data, ...rest } = useApiRequest(getProducts, NO_PRODUCTS, []);
+  return { products: data, ...rest };
+}
+
+// One product by id: { product, loading, error, reload }; product is null if not found.
+export function useProduct(productId) {
+  const { data, ...rest } = useApiRequest(() => getProductById(productId), null, [productId]);
+  return { product: data, ...rest };
 }
 
 export const CATEGORIES = ['Смартфоны', 'Ноутбуки', 'Планшеты', 'Наушники', 'Аксессуары'];

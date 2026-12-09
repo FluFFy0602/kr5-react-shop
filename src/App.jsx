@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useParams } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import { ToastProvider } from './components/Toast.jsx';
 import { OrderDialogProvider } from './components/OrderDialog.jsx';
@@ -12,6 +12,13 @@ import OrderPage from './pages/OrderPage.jsx';
 import ContactsPage from './pages/ContactsPage.jsx';
 import FavoritesPage from './pages/FavoritesPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import { productPath } from './utils/productUtils.js';
+
+// Old product address #/product/:id keeps working: redirect to #/catalog/:productId.
+function LegacyProductRedirect() {
+  const { id } = useParams();
+  return <Navigate to={productPath(id)} replace />;
+}
 
 export default function App() {
   return (
@@ -23,7 +30,8 @@ export default function App() {
               <Route element={<Layout />}>
                 <Route index element={<HomePage />} />
                 <Route path="catalog" element={<CatalogPage />} />
-                <Route path="product/:id" element={<ProductPage />} />
+                <Route path="catalog/:productId" element={<ProductPage />} />
+                <Route path="product/:id" element={<LegacyProductRedirect />} />
                 <Route path="cart" element={<CartPage />} />
                 <Route path="order" element={<OrderPage />} />
                 <Route path="contacts" element={<ContactsPage />} />

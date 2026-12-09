@@ -11,6 +11,7 @@ import { useProducts } from '../hooks/useProducts.js';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { CART_MAX_QTY, getCartTotals, plural } from '../utils/cart.js';
 import { finalPriceOf, formatPrice } from '../utils/price.js';
+import { productPath } from '../utils/productUtils.js';
 import { sendForm } from '../utils/validation.js';
 
 const RULES = { name: ['required', 'min2'], phone: ['required', 'phone'], agreement: ['checked'] };
@@ -18,7 +19,7 @@ const EMPTY = { name: '', phone: '', agreement: false };
 
 function CartLine({ item, qty, setQty, onRemove }) {
   const unitPrice = finalPriceOf(item);
-  const to = `/product/${encodeURIComponent(item.id)}`;
+  const to = productPath(item.id);
   const inputId = `qty-${item.id}`;
 
   return (

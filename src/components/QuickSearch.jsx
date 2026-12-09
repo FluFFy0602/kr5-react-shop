@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useModalDialog } from '../hooks/useModalDialog.js';
 import { useProducts } from '../hooks/useProducts.js';
 import { finalPriceOf, formatPrice } from '../utils/price.js';
+import { productPath } from '../utils/productUtils.js';
 
 export const PAGES = [
   { to: '/', title: 'Главная', sub: 'Преимущества, популярные товары, вопросы', icon: 'home' },
@@ -56,7 +57,7 @@ export default function QuickSearch({ open, onClose }) {
       .slice(0, q ? 20 : 6)
       .map((item) => ({
         key: `product-${item.id}`,
-        to: `/product/${encodeURIComponent(item.id)}`,
+        to: productPath(item.id),
         title: item.title,
         sub: `${item.category} · ${formatPrice(finalPriceOf(item))}${item.isAvailable ? '' : ' · нет в наличии'}`,
         product: item,

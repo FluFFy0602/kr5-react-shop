@@ -6,15 +6,15 @@ import CartButton from '../components/CartButton.jsx';
 import Rating from '../components/Rating.jsx';
 import LoadState from '../components/LoadState.jsx';
 import { useOrderDialog } from '../components/OrderDialog.jsx';
-import { useProducts } from '../hooks/useProducts.js';
+import { useProduct } from '../hooks/useProducts.js';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { calculateDiscount, finalPriceOf, formatPrice, getProductStatus } from '../utils/price.js';
 
+// Route /catalog/:productId — the product is loaded through productsApi.getProductById().
 export default function ProductPage() {
-  const { id } = useParams();
-  const { products, loading, error, reload } = useProducts();
+  const { productId } = useParams();
+  const { product: item, loading, error, reload } = useProduct(productId);
   const openOrder = useOrderDialog();
-  const item = products.find((p) => p.id === id);
   useDocumentTitle(item ? item.title : loading ? 'Товар' : 'Товар не найден');
 
   if (loading || error) {

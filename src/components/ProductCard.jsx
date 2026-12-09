@@ -5,6 +5,7 @@ import CartButton from './CartButton.jsx';
 import Rating from './Rating.jsx';
 import { useOrderDialog } from './OrderDialog.jsx';
 import { finalPriceOf, formatPrice } from '../utils/price.js';
+import { productPath } from '../utils/productUtils.js';
 
 const BADGES = {
   hit: ['Хит', 'product-card__badge--hit'],
@@ -37,7 +38,7 @@ export default function ProductCard({ item, eager = false }) {
           <Rating value={item.rating} />
         </div>
         <h3 className="product-card__title">
-          <Link to={`/product/${encodeURIComponent(item.id)}`}>{item.title}</Link>
+          <Link to={productPath(item.id)}>{item.title}</Link>
         </h3>
         <p className="product-card__description">{item.short}</p>
 
