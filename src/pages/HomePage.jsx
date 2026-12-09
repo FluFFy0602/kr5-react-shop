@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import ProductGrid from '../components/ProductGrid.jsx';
+import ProductList from '../components/ProductList.jsx';
 import LoadState from '../components/LoadState.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { useProducts } from '../hooks/useProducts.js';
@@ -131,7 +131,7 @@ export default function HomePage() {
           <Link className="section__link" to="/catalog">Весь каталог →</Link>
         </div>
         <LoadState loading={loading} error={error} onRetry={reload} />
-        {!loading && !error && <ProductGrid items={popular} label="Популярные товары" />}
+        {!loading && !error && <ProductList items={popular} label="Популярные товары" />}
       </section>
 
       {dealItem && <Deal item={dealItem} />}

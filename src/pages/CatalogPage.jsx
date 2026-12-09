@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
-import Filters, { EMPTY_FILTERS } from '../components/Filters.jsx';
-import ProductGrid from '../components/ProductGrid.jsx';
+import CatalogControls, { EMPTY_FILTERS } from '../components/CatalogControls.jsx';
+import ProductList from '../components/ProductList.jsx';
 import Pagination from '../components/Pagination.jsx';
 import LoadState from '../components/LoadState.jsx';
 import Select from '../components/Select.jsx';
@@ -94,7 +94,7 @@ export default function CatalogPage() {
       </div>
 
       <div className="catalog-layout">
-        <Filters filters={filters} onChange={changeFilters} favoritesCount={favoritesCount} />
+        <CatalogControls filters={filters} onChange={changeFilters} favoritesCount={favoritesCount} />
 
         <section className="catalog-products" aria-labelledby="catalog-title">
           <div className="catalog-search" role="search">
@@ -140,7 +140,7 @@ export default function CatalogPage() {
           <LoadState loading={loading} error={error} onRetry={reload} />
           {!loading && !error && (visible.length ? (
             <>
-              <ProductGrid items={visible} eagerCount={2} label="Список товаров" />
+              <ProductList items={visible} eagerCount={2} label="Список товаров" />
               <Pagination page={currentPage} pageCount={pageCount} onChange={changePage} />
             </>
           ) : (

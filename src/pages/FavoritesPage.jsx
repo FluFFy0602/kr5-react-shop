@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
-import ProductGrid from '../components/ProductGrid.jsx';
+import ProductList from '../components/ProductList.jsx';
 import LoadState from '../components/LoadState.jsx';
 import { useProducts } from '../hooks/useProducts.js';
 import { useFavorites } from '../hooks/useFavorites.jsx';
@@ -32,7 +32,7 @@ export default function FavoritesPage() {
             </h2>
             <p className="catalog-products__count">Сумма товаров в наличии: {formatPrice(total)}</p>
           </div>
-          <ProductGrid items={items} label="Избранные товары" />
+          <ProductList items={items} label="Избранные товары" />
         </section>
       ) : (
         <div className="card empty-state">

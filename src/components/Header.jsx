@@ -28,8 +28,8 @@ function Logo(props) {
   );
 }
 
-// Navy sidebar on ≥1024px; on phones — sticky top bar and a slide-in drawer.
-export default function Sidebar({ navOpen, setNavOpen, openSearch, openHelp }) {
+// Site header: navy sidebar on ≥1024px; on phones — sticky top bar and a slide-in drawer.
+export default function Header({ navOpen, setNavOpen, openSearch, openHelp }) {
   const { count: favCount } = useFavorites();
   const { count: cartCount } = useCart();
   const location = useLocation();

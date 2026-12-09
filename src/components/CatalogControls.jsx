@@ -5,7 +5,7 @@ export const EMPTY_FILTERS = { categories: [], priceFrom: '', priceTo: '', onlyF
 
 // Catalog filters: categories, price range, "only favorites".
 // On phones the panel is collapsed behind a toggle button; from 1024px it is always open.
-export default function Filters({ filters, onChange, favoritesCount }) {
+export default function CatalogControls({ filters, onChange, favoritesCount }) {
   const [open, setOpen] = useState(false);
 
   const toggleCategory = (category) => {

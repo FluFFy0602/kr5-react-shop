@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import Sidebar from './Sidebar.jsx';
+import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import QuickSearch from './QuickSearch.jsx';
 import HotkeysHelp from './HotkeysHelp.jsx';
@@ -51,7 +51,7 @@ export default function Layout() {
       >
         Перейти к содержимому
       </a>
-      <Sidebar navOpen={navOpen} setNavOpen={setNavOpen} openSearch={openSearch} openHelp={openHelp} />
+      <Header navOpen={navOpen} setNavOpen={setNavOpen} openSearch={openSearch} openHelp={openHelp} />
       <ReadProgress />
 
       <div className="page">
