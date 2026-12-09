@@ -12,7 +12,8 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { finalPriceOf } from '../utils/price.js';
 import { plural } from '../utils/cart.js';
 
-const PAGE_SIZE = 6;
+// 15 products → two pages: 9 + 6 (a 3 × 3 grid on desktop)
+const PAGE_SIZE = 9;
 
 const SORTS = {
   popular: { label: 'Сначала с высоким рейтингом', compare: (a, b) => b.rating - a.rating },
@@ -22,13 +23,14 @@ const SORTS = {
 };
 const SORT_ITEMS = Object.entries(SORTS).map(([value, { label }]) => ({ value, label }));
 
-// Case-insensitive search that also treats "ё" as "е"; every word must match
+// Search by title and description (short and full), case-insensitive, "ё" = "е";
+// every word of the query must match
 const normalize = (text) => text.toLowerCase().replace(/ё/g, 'е');
 
 export function matchesQuery(item, query) {
   const words = normalize(query.trim()).split(/\s+/).filter(Boolean);
   if (!words.length) return true;
-  const haystack = normalize(`${item.title} ${item.category} ${item.short}`);
+  const haystack = normalize(`${item.title} ${item.category} ${item.short} ${item.description}`);
   return words.every((word) => haystack.includes(word));
 }
 

@@ -60,7 +60,7 @@ export default function Layout() {
         <main className="content content--dynamic" id="main" tabIndex={-1}>
           <Outlet />
         </main>
-        <Footer openHelp={openHelp} />
+        <Footer />
       </div>
 
       <ToTop />

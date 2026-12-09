@@ -10,6 +10,7 @@ const GO_TO = {
   KeyF: '/favorites',
   KeyB: '/cart',
   KeyO: '/order',
+  KeyA: '/about',
   KeyK: '/contacts',
 };
 
