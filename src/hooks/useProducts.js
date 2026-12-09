@@ -3,8 +3,11 @@ import { getProductById, getProducts } from '../api/productsApi.js';
 
 // Runs an API call in useEffect and keeps loading / error state.
 // reload() repeats the request (the "Повторить" button in LoadState).
+// The state remembers which arguments (key) it belongs to: right after the arguments
+// change (another product opened) the old result is not shown even for one render.
 function useApiRequest(request, emptyValue, deps) {
-  const [state, setState] = useState({ data: emptyValue, loading: true, error: null });
+  const key = JSON.stringify(deps);
+  const [state, setState] = useState({ key, data: emptyValue, loading: true, error: null });
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -12,19 +15,20 @@ function useApiRequest(request, emptyValue, deps) {
     setState((prev) => ({ ...prev, loading: true, error: null }));
     request()
       .then((data) => {
-        if (!cancelled) setState({ data, loading: false, error: null });
+        if (!cancelled) setState({ key, data, loading: false, error: null });
       })
       .catch((error) => {
-        if (!cancelled) setState({ data: emptyValue, loading: false, error });
+        if (!cancelled) setState({ key, data: emptyValue, loading: false, error });
       });
     return () => {
       cancelled = true;
     };
-  }, [...deps, attempt]);
+  }, [key, attempt]);
 
   const reload = useCallback(() => setAttempt((n) => n + 1), []);
 
-  return { ...state, reload };
+  const { data, loading, error } = state.key === key ? state : { data: emptyValue, loading: true, error: null };
+  return { data, loading, error, reload };
 }
 
 const NO_PRODUCTS = [];

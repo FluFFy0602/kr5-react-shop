@@ -27,17 +27,24 @@ const TOPICS = [
 
 const EMPTY = { product: '', name: '', email: '', phone: '', date: '', topic: 'product', comment: '', agreement: false };
 
+// Consent is never restored from a draft: the user confirms it again
+const DRAFT_SKIP = ['agreement'];
+
 // Order form shared by the modal dialog and the /order page.
-// products — options for the product select; productId — preselected product.
-export default function OrderForm({ products = [], productId = '', idPrefix = 'order', onSuccess, onCancel, onProductChange, autoFocus = false }) {
+// products — options for the product select; productId — preselected product;
+// draftKey — localStorage key of the draft (only the /order page keeps one).
+export default function OrderForm({ products = [], productId = '', idPrefix = 'order', draftKey = '', onSuccess, onCancel, onProductChange, autoFocus = false }) {
   const initial = useMemo(() => ({ ...EMPTY, product: productId }), [productId]);
-  const { values, errors, handleChange, handlePhoneChange, validateAll, reset, field, formRef, setValue } = useForm(initial, RULES);
+  const {
+    values, errors, handleChange, handlePhoneChange, validateAll, reset, field, formRef, setValue, draftRestored,
+  } = useForm(initial, RULES, { draftKey, draftSkip: DRAFT_SKIP });
   const [sending, setSending] = useState(false);
   const showToast = useToast();
 
-  // A new product was chosen outside the form (dialog reopened, ?product= changed)
+  // A new product was chosen outside the form (dialog reopened, ?product= changed).
+  // An empty productId does not clear the product restored from the draft.
   useEffect(() => {
-    setValue('product', productId);
+    if (productId) setValue('product', productId);
   }, [productId, setValue]);
 
   useEffect(() => {
@@ -78,6 +85,14 @@ export default function OrderForm({ products = [], productId = '', idPrefix = 'o
       <p className="order-form__note">
         Поля, отмеченные звёздочкой <span aria-hidden="true">(*)</span>, обязательны для заполнения.
       </p>
+
+      {draftRestored && (
+        <p className="draft-note" role="status">
+          <span className="ico ico-clipboard" aria-hidden="true" />
+          Мы восстановили черновик заявки, который вы не отправили.
+          <button className="draft-note__clear" type="button" onClick={reset}>Очистить форму</button>
+        </p>
+      )}
 
       <FormField id={`${idPrefix}-product`} label="Товар" required error={errors.product}>
         <Select

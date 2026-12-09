@@ -1,13 +1,64 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { validate } from '../utils/validation.js';
 import { caretAfterDigits, formatRuPhone } from '../utils/phone.js';
 
+function readDraft(key) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+// Only fields of the form with the same type as in initialValues are restored,
+// so a tampered or outdated draft cannot inject unexpected values
+function pickDraft(draft, initialValues, skip) {
+  const picked = {};
+  Object.keys(initialValues).forEach((name) => {
+    if (!skip.includes(name) && draft && typeof draft[name] === typeof initialValues[name]) {
+      picked[name] = draft[name];
+    }
+  });
+  return picked;
+}
+
+const sameValues = (a, b, skip) => Object.keys(b).every((name) => skip.includes(name) || a[name] === b[name]);
+
+// Stable default, so the save effect does not rerun on every render
+const NO_SKIP = [];
+
 // Controlled form state with validation rules (see utils/validation.js).
 // An error disappears as soon as the field value becomes valid.
-export function useForm(initialValues, rules) {
-  const [values, setValues] = useState(initialValues);
+// draftKey: the values are kept in localStorage as a draft and restored on the next
+// visit; reset() (after a successful submit) removes the draft. draftSkip: fields
+// that are never saved (consent must be given again).
+export function useForm(initialValues, rules, { draftKey = '', draftSkip = NO_SKIP } = {}) {
+  const [draftRestored, setDraftRestored] = useState(() => {
+    if (!draftKey) return false;
+    return Object.keys(pickDraft(readDraft(draftKey), initialValues, draftSkip)).length > 0;
+  });
+  const [values, setValues] = useState(() => (
+    draftKey ? { ...initialValues, ...pickDraft(readDraft(draftKey), initialValues, draftSkip) } : initialValues
+  ));
   const [errors, setErrors] = useState({});
   const formRef = useRef(null);
+
+  // Save the draft on every change; an untouched form leaves no draft behind
+  useEffect(() => {
+    if (!draftKey) return;
+    try {
+      if (sameValues(values, initialValues, draftSkip)) {
+        localStorage.removeItem(draftKey);
+      } else {
+        const draft = { ...values };
+        draftSkip.forEach((name) => delete draft[name]);
+        localStorage.setItem(draftKey, JSON.stringify(draft));
+      }
+    } catch {
+      // storage is unavailable: the form still works, just without a draft
+    }
+  }, [values, initialValues, draftKey, draftSkip]);
 
   const setValue = useCallback((name, value) => {
     setValues((prev) => {
@@ -61,9 +112,11 @@ export function useForm(initialValues, rules) {
     return !firstInvalid;
   }, [values, rules]);
 
+  // Back to the initial values; the save effect then removes the draft
   const reset = useCallback(() => {
     setValues(initialValues);
     setErrors({});
+    setDraftRestored(false);
   }, [initialValues]);
 
   // Props for an input: value, handlers and aria attributes for the error message
@@ -78,5 +131,5 @@ export function useForm(initialValues, rules) {
     };
   }, [errors]);
 
-  return { values, errors, setValue, handleChange, handlePhoneChange, validateAll, reset, field, formRef };
+  return { values, errors, setValue, handleChange, handlePhoneChange, validateAll, reset, field, formRef, draftRestored };
 }

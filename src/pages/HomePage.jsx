@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import ProductList from '../components/ProductList.jsx';
 import LoadState from '../components/LoadState.jsx';
 import Reveal from '../components/Reveal.jsx';
+import RecentlyViewed from '../components/RecentlyViewed.jsx';
 import { useProducts } from '../hooks/useProducts.js';
 import { useInView } from '../hooks/useInView.js';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
@@ -68,11 +69,11 @@ export default function HomePage() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div>
-          <p className="hero__eyebrow">Учебный интернет-магазин электроники</p>
-          <h1 className="hero__title" id="hero-title">Гаджеты для учёбы, работы и отдыха</h1>
+          <p className="hero__eyebrow">Магазин электроники</p>
+          <h1 className="hero__title" id="hero-title">Гаджеты, которые работают на вас</h1>
           <p className="hero__text">
-            Смартфоны, ноутбуки, наушники и аксессуары с честными характеристиками.
-            Добавляйте товары в избранное и оформляйте заявку за минуту.
+            Смартфоны, ноутбуки, планшеты, наушники и аксессуары. Оставьте заявку за минуту —
+            мы перезвоним в удобный день.
           </p>
           <div className="hero__actions">
             <Link className="button button--primary button--lg" to="/catalog">Перейти в каталог</Link>
@@ -91,7 +92,7 @@ export default function HomePage() {
             sizes="(min-width: 1024px) 520px, (min-width: 768px) 45vw, calc(100vw - 64px)"
             width="960"
             height="600"
-            alt="Ноутбук, смартфон и наушники на рабочем столе"
+            alt="Серебристый ноутбук с открытой крышкой, чёрный смартфон, чёрные накладные наушники и смарт-часы с чёрным ремешком лежат на светло-сером столе"
             fetchPriority="high"
           />
         </picture>
@@ -133,6 +134,8 @@ export default function HomePage() {
         <LoadState loading={loading} error={error} onRetry={reload} />
         {!loading && !error && <ProductList items={popular} label="Популярные товары" />}
       </section>
+
+      <RecentlyViewed />
 
       {dealItem && <Deal item={dealItem} />}
 

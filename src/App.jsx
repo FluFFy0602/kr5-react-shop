@@ -10,6 +10,7 @@ import CatalogPage from './pages/CatalogPage.jsx';
 import ProductPage from './pages/ProductPage.jsx';
 import OrderPage from './pages/OrderPage.jsx';
 import ContactsPage from './pages/ContactsPage.jsx';
+import AboutPage from './pages/AboutPage.jsx';
 import FavoritesPage from './pages/FavoritesPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import { productPath } from './utils/productUtils.js';
@@ -34,6 +35,7 @@ export default function App() {
                 <Route path="product/:id" element={<LegacyProductRedirect />} />
                 <Route path="cart" element={<CartPage />} />
                 <Route path="order" element={<OrderPage />} />
+                <Route path="about" element={<AboutPage />} />
                 <Route path="contacts" element={<ContactsPage />} />
                 <Route path="favorites" element={<FavoritesPage />} />
                 <Route path="*" element={<NotFoundPage />} />

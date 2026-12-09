@@ -8,6 +8,9 @@ import { useProducts } from '../hooks/useProducts.js';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { finalPriceOf, formatPrice } from '../utils/price.js';
 
+// Unsent form values are kept here until a successful submit or «Очистить форму»
+const ORDER_DRAFT_KEY = 'orbita-order-draft';
+
 // /order?product=<id> preselects the product; the choice is kept in the URL
 export default function OrderPage() {
   useDocumentTitle('Оформление заявки');
@@ -28,7 +31,7 @@ export default function OrderPage() {
         <h1>Оформление заявки</h1>
         <p className="page-head__lead">
           Выберите товар и оставьте контакты, мы свяжемся с вами в выбранный день.
-          Заявка учебная: данные никуда не отправляются.
+          Черновик сохраняется в браузере: можно закрыть страницу и вернуться позже.
         </p>
       </div>
 
@@ -38,6 +41,7 @@ export default function OrderPage() {
           <section className="card" aria-label="Форма заявки">
             <OrderForm
               idPrefix="order"
+              draftKey={ORDER_DRAFT_KEY}
               products={products}
               productId={item ? item.id : ''}
               onProductChange={handleProductChange}

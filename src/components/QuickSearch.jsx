@@ -11,7 +11,8 @@ export const PAGES = [
   { to: '/favorites', title: 'Избранное', sub: 'Отложенные товары', icon: 'heart' },
   { to: '/cart', title: 'Корзина', sub: 'Выбранные товары, сумма и оформление заказа', icon: 'cart', keys: 'покупки заказ cart basket' },
   { to: '/order', title: 'Оформить заявку', sub: 'Форма заказа товара', icon: 'clipboard' },
-  { to: '/contacts', title: 'Контакты', sub: 'Телефон, почта, адрес, обратная связь', icon: 'phone' },
+  { to: '/about', title: 'О магазине', sub: 'Кто мы, как получить заказ, принципы', icon: 'info' },
+  { to: '/contacts', title: 'Контакты', sub: 'Телефон, почта, карта пункта выдачи, обратная связь', icon: 'phone', keys: 'карта адрес map' },
 ];
 
 const normalize = (text) => text.toLowerCase().replace(/ё/g, 'е');

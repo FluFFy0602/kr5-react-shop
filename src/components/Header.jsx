@@ -5,15 +5,11 @@ import { MOD_KEY } from './HotkeysHelp.jsx';
 import { useFavorites } from '../hooks/useFavorites.jsx';
 import { useCart } from '../hooks/useCart.jsx';
 
+// Sidebar: four sections. Favorites and cart are icons in the header toolbar.
 const MAIN_LINKS = [
   { to: '/', label: 'Главная', icon: 'home', end: true },
   { to: '/catalog', label: 'Каталог', icon: 'grid' },
-  { to: '/favorites', label: 'Избранное', icon: 'heart', counter: 'fav' },
-  { to: '/cart', label: 'Корзина', icon: 'cart', counter: 'cart' },
-];
-
-const BUYER_LINKS = [
-  { to: '/order', label: 'Оформить заявку', icon: 'clipboard' },
+  { to: '/about', label: 'О магазине', icon: 'info' },
   { to: '/contacts', label: 'Контакты', icon: 'phone' },
 ];
 
@@ -34,6 +30,7 @@ export default function Header({ navOpen, setNavOpen, openSearch, openHelp }) {
   const { count: cartCount } = useCart();
   const location = useLocation();
   const onCart = location.pathname === '/cart';
+  const onFavorites = location.pathname === '/favorites';
   const toggleRef = useRef(null);
   const closeRef = useRef(null);
 
@@ -58,23 +55,14 @@ export default function Header({ navOpen, setNavOpen, openSearch, openHelp }) {
     return undefined;
   }, [navOpen, setNavOpen]);
 
-  const renderLink = (link) => {
-    const count = { fav: favCount, cart: cartCount }[link.counter] || 0;
-    return (
-      <li className="site-nav__item" key={link.to}>
-        <NavLink className={linkClass} to={link.to} end={link.end}>
-          <span className={`ico ico-${link.icon}`} aria-hidden="true" />
-          {link.label}
-          {count > 0 && (
-            <span className={`${link.counter}-count`}>
-              <span className="visually-hidden">, товаров: </span>
-              {count}
-            </span>
-          )}
-        </NavLink>
-      </li>
-    );
-  };
+  const renderLink = (link) => (
+    <li className="site-nav__item" key={link.to}>
+      <NavLink className={linkClass} to={link.to} end={link.end}>
+        <span className={`ico ico-${link.icon}`} aria-hidden="true" />
+        {link.label}
+      </NavLink>
+    </li>
+  );
 
   return (
     <header className="site-header">
@@ -91,18 +79,31 @@ export default function Header({ navOpen, setNavOpen, openSearch, openHelp }) {
           <span className="ico ico-menu" aria-hidden="true" />
         </button>
         <Logo />
-        <button className="site-header__icon" type="button" aria-label="Быстрый поиск" onClick={openSearch}>
+        {/* data-palette: hidden on narrow phones, search stays in the menu and on "/" */}
+        <button className="site-header__icon" type="button" aria-label="Быстрый поиск" data-palette onClick={openSearch}>
           <span className="ico ico-search" aria-hidden="true" />
         </button>
-        <Link
-          className="site-header__icon site-header__cart"
-          to="/cart"
-          aria-current={onCart ? 'page' : undefined}
-        >
-          <span className="ico ico-cart" aria-hidden="true" />
-          <span className="visually-hidden">Корзина{cartCount > 0 ? `, товаров: ${cartCount}` : ''}</span>
-          {cartCount > 0 && <span className="cart-count" aria-hidden="true">{cartCount}</span>}
-        </Link>
+        {/* Phones: icons in the top bar; ≥1024px: a floating toolbar in the top-right corner */}
+        <div className="site-header__actions">
+          <Link
+            className="site-header__icon site-header__fav"
+            to="/favorites"
+            aria-current={onFavorites ? 'page' : undefined}
+          >
+            <span className="ico ico-heart" aria-hidden="true" />
+            <span className="visually-hidden">Избранное{favCount > 0 ? `, товаров: ${favCount}` : ''}</span>
+            {favCount > 0 && <span className="fav-count" aria-hidden="true">{favCount}</span>}
+          </Link>
+          <Link
+            className="site-header__icon site-header__cart"
+            to="/cart"
+            aria-current={onCart ? 'page' : undefined}
+          >
+            <span className="ico ico-cart" aria-hidden="true" />
+            <span className="visually-hidden">Корзина{cartCount > 0 ? `, товаров: ${cartCount}` : ''}</span>
+            {cartCount > 0 && <span className="cart-count" aria-hidden="true">{cartCount}</span>}
+          </Link>
+        </div>
       </div>
 
       <nav className="site-nav" id="site-nav" aria-label="Основная навигация">
@@ -127,10 +128,6 @@ export default function Header({ navOpen, setNavOpen, openSearch, openHelp }) {
         </button>
 
         <ul className="site-nav__list">{MAIN_LINKS.map(renderLink)}</ul>
-        <p className="site-nav__group" id="nav-group-buyers">Покупателям</p>
-        <ul className="site-nav__list site-nav__list--sub" aria-labelledby="nav-group-buyers">
-          {BUYER_LINKS.map(renderLink)}
-        </ul>
 
         <div className="site-nav__rail">
           <ThemeToggle />

@@ -241,6 +241,7 @@ code {
 .ico-shield { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E"); }
 .ico-tag { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z'/%3E%3Ccircle cx='7' cy='7' r='1.5'/%3E%3C/svg%3E"); }
 .ico-chat { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E"); }
+.ico-info { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E"); }
 .ico-star { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z'/%3E%3C/svg%3E"); }
 .ico-check { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
 .ico-code { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 18 6-6-6-6M8 6l-6 6 6 6'/%3E%3C/svg%3E"); }
@@ -315,6 +316,15 @@ code {
 .logo:hover { color: #fff; }
 .logo img { width: 36px; height: auto; }
 .logo__accent { color: #ff8a5c; }
+
+/* Narrow phones: the bar holds menu, logo, favorites and cart. Search stays in the menu and on "/" */
+@media (max-width: 429px) {
+  .site-header__bar > [data-palette] { display: none; }
+}
+@media (max-width: 399px) {
+  .site-header__bar .logo { gap: 6px; font-size: 16px; }
+  .site-header__bar .logo img { width: 30px; }
+}
 
 /* Menu. Without JavaScript it is a plain list under the header; with JavaScript (the .js
    class on <html>) it becomes a slide-out panel on phones, toggled by the burger button. */
@@ -435,7 +445,8 @@ code {
 [data-theme="dark"] .theme-label--dark { display: inline; }
 [data-theme="dark"] .ico-theme-dark { display: inline-block; }
 
-/* Backdrop behind the open menu */
+/* Backdrop behind the open menu. It lives inside .site-header: the sticky header is its own
+   stacking context (z-index 200), so a backdrop outside it would cover the menu panel too. */
 .nav-overlay {
   position: fixed;
   inset: 0;
@@ -925,6 +936,27 @@ code {
 .contact-card__value { margin: 0; color: var(--heading); font-size: 16px; font-weight: 600; }
 .contact-card__value a { color: inherit; }
 .contact-card__value a:hover { color: var(--accent); }
+.contact-card__note { margin: 4px 0 0; color: var(--text-2); font-size: 14px; }
+
+/* About page */
+.about-steps { display: grid; gap: var(--space-sm); margin: 0; padding-left: 1.25em; }
+.about-cta { display: grid; gap: var(--space-md); align-items: center; }
+.about-cta p { margin: 0; }
+.about-cta__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+/* Pick-up point map: OpenStreetMap embed in an iframe */
+.map-layout { display: grid; gap: var(--space-lg); align-items: start; }
+.map-frame {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 12px);
+  background: var(--surface-2);
+  aspect-ratio: 4 / 3;
+}
+.map-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.map-info { display: grid; gap: var(--space-sm); }
+.map-info p { margin: 0; }
+.map-info__address { color: var(--heading); font-size: 18px; font-weight: 600; }
 
 .feedback-layout { display: grid; gap: var(--space-lg); align-items: start; }
 
@@ -940,29 +972,35 @@ code {
 .site-footer__brand img { width: 32px; height: auto; }
 [data-theme="light"] .site-footer__brand img, :root:not([data-theme]) .site-footer__brand img { filter: none; }
 .site-footer__title { margin-bottom: var(--space-sm); color: var(--heading); font-size: 14px; }
-.site-footer__list { display: grid; margin: 0; padding: 0; list-style: none; }
+.site-footer__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
 .site-footer__list a { display: inline-block; padding: 6px 0; color: var(--text-2); text-decoration: none; }
 .site-footer__list a:hover { color: var(--accent); text-decoration: underline; }
-.site-footer__link-button {
-  padding: 6px 0;
-  border: 0;
-  background: none;
-  color: var(--text-2);
-  font: inherit;
-  cursor: pointer;
-}
-.site-footer__link-button:hover { color: var(--accent); text-decoration: underline; }
+.site-footer__slogan { margin-bottom: var(--space-xs); color: var(--heading); font-size: 15px; font-weight: 600; }
+.site-footer__contacts { display: grid; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
+.site-footer__contacts li { display: flex; gap: 10px; align-items: flex-start; }
+.site-footer__contacts .ico { margin-top: 2px; color: var(--accent); }
+.site-footer__label { display: block; color: var(--heading); font-size: 13px; font-weight: 600; }
+.site-footer__contacts a { color: var(--text-2); text-decoration: none; }
+.site-footer__contacts a:hover { color: var(--accent); text-decoration: underline; }
 .site-footer__bottom {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-sm) var(--space-lg);
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
   padding-top: var(--space-md);
   border-top: 1px solid var(--border);
+  text-align: center;
 }
 .site-footer__bottom p { margin: 0; }
 .site-footer__bottom a { color: var(--text-2); }
 .site-footer__bottom a:hover { color: var(--accent); }
+/* Phones: the footer is one column — brand block centred, and room left under the copyright
+   for the floating "back to top" button */
+@media (max-width: 767px) {
+  .site-footer__inner > :first-child { text-align: center; }
+  .site-footer__brand { justify-content: center; }
+  .site-footer__bottom { padding-bottom: 64px; }
+}
 
 /* Successful submission message: a pop-up toast */
 .success-message {

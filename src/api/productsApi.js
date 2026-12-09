@@ -54,10 +54,13 @@ export function getProducts() {
 }
 
 // Resolves to the product or null when there is no product with this id.
+// A number is also accepted: "1" is the first product of the catalog, so the
+// addresses /catalog/1 and /catalog/999 from the assignment work with text ids.
 export async function getProductById(productId) {
   if (API_URL) {
     return requestJson(`${API_URL}/products/${encodeURIComponent(productId)}`, { allowNotFound: true });
   }
   const products = await getProducts();
+  if (/^\d+$/.test(productId)) return products[Number(productId) - 1] ?? null;
   return products.find((product) => product.id === productId) ?? null;
 }

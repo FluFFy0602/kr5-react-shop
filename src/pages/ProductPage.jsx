@@ -1,5 +1,9 @@
-import { Link, useParams } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
+import RecentlyViewed from '../components/RecentlyViewed.jsx';
+import { addRecentlyViewed } from '../hooks/useRecentlyViewed.js';
+import { productPath } from '../utils/productUtils.js';
 import ProductPicture from '../components/ProductPicture.jsx';
 import FavoriteButton from '../components/FavoriteButton.jsx';
 import CartButton from '../components/CartButton.jsx';
@@ -17,6 +21,11 @@ export default function ProductPage() {
   const openOrder = useOrderDialog();
   useDocumentTitle(item ? item.title : loading ? 'Товар' : 'Товар не найден');
 
+  // Every opened product goes to the "recently viewed" history
+  useEffect(() => {
+    if (item) addRecentlyViewed(item.id);
+  }, [item]);
+
   if (loading || error) {
     return <LoadState loading={loading} error={error} onRetry={reload} />;
   }
@@ -29,6 +38,11 @@ export default function ProductPage() {
         <Link className="button button--primary" to="/catalog">Вернуться в каталог</Link>
       </section>
     );
+  }
+
+  // /catalog/1 found the product by its number: show it under its own address
+  if (/^\d+$/.test(productId) && item.id !== productId) {
+    return <Navigate to={productPath(item.id)} replace />;
   }
 
   const hasDiscount = item.discountPercent > 0;
@@ -100,6 +114,8 @@ export default function ProductPage() {
           </div>
         </section>
       </article>
+
+      <RecentlyViewed excludeId={item.id} />
     </>
   );
 }

@@ -14,10 +14,6 @@
 /* Product page: the cart button reuses the card button class; keep it in the flow */
 .product-page__actions .product-card__button { position: static; }
 
-@media (min-width: 1024px) {
-  .contact-card { flex-direction: column; }
-}
-
 /* Status of product availability on the product page */
 .product-page__status { margin: 0; }
 
@@ -50,3 +46,65 @@
 
 /* Header of the favorites page */
 .favorites-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+
+/* Product cards appear one after another (--i is set in ProductList). The delay is capped,
+   and with "reduce motion" in the system settings there is no animation at all: the global
+   rule only shortens durations, delays would still keep cards hidden. */
+.products-grid__item {
+  animation: cardIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: min(calc(var(--i, 0) * 60ms), 480ms);
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .products-grid__item { animation: none; }
+}
+
+/* "Вы недавно смотрели": one horizontal row with scroll instead of a tall grid */
+.recent .products-grid {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 260px);
+  overflow-x: auto;
+  padding-bottom: var(--space-sm);
+  scroll-snap-type: x proximity;
+}
+.recent .products-grid__item { scroll-snap-align: start; }
+.recent__clear {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.recent__clear:hover { text-decoration: underline; }
+
+/* Order page: the form was restored from a saved draft */
+.draft-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 14px;
+}
+.draft-note .ico { color: var(--accent); }
+.draft-note__clear {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.draft-note__clear:hover { text-decoration: underline; }
