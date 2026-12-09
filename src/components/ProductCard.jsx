@@ -13,7 +13,7 @@ const BADGES = {
   sale: ['Скидка', 'product-card__badge--sale'],
 };
 
-const CARD_SIZES = '(min-width: 1280px) 300px, (min-width: 1024px) 360px, (min-width: 768px) calc(50vw - 40px), calc(100vw - 32px)';
+const CARD_SIZES = '(min-width: 1280px) 300px, (min-width: 1024px) 360px, (min-width: 768px) calc(50vw - 40px), calc(50vw - 24px)';
 
 export default function ProductCard({ item, eager = false }) {
   const openOrder = useOrderDialog();
